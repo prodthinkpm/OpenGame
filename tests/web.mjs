@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { adminChecks } from './admin-web.mjs'
 import { preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -15,6 +16,7 @@ try {
     if (m.type() === 'error') errors.push(m.text())
   })
   const base = server.resolvedUrls.local[0]
+  await adminChecks(browser, base, dir)
   for (const w of [1440, 1024, 390]) {
     await p.setViewportSize({ width: w, height: w === 390 ? 844 : 930 })
     for (const path of [

@@ -103,7 +103,7 @@ export function Developer() {
         {s.repo && (
           <button
             className="secondary"
-            onClick={() => openExternal('https://github.com/' + s.repo + '/issues/new/choose')}
+            onClick={() => openExternal('https://github.com/' + s.repo + '/issues/new?template=game.yml')}
           >
             前往投稿 <ArrowUpRight size={16} />
           </button>
@@ -301,8 +301,8 @@ export function Developer() {
               />
             </label>
             <p className="muted">
-              导出后将 JSON 附到社区的投稿 Issue，或通过 Pull Request 提交到
-              catalog/games/。后续更新沿用相同的 ID 与仓库名。
+              将导出的 JSON 全文粘贴到「游戏投稿或更新」表单的清单栏，补充测试说明后提交。更新时沿用相同的
+              ID 与仓库名。
             </p>
             {error && <p className="error">{error}</p>}
             <div className="row wrap">
@@ -326,7 +326,7 @@ export function Developer() {
             <li>
               把各系统的成品放在独立附件中，保留固定的启动路径。建议附件名只用英文字母、数字、点和短横线。
             </li>
-            <li>填写创作方式和依赖，提交 JSON 给社区。社区审核通过后，玩家可以在目录中看到你的游戏。</li>
+            <li>填写创作方式和依赖，点「前往投稿」粘贴完整 JSON。审核结果会回复到原帖，通过后自动上架。</li>
             <li>
               发布新版本时递增数字版本号，例如
               v1.2.0。保持文件名不变或只替换其中的完整版本号，以便客户端匹配。
@@ -336,6 +336,11 @@ export function Developer() {
           <button className="plain accent" onClick={() => openExternal('https://github.com/new')}>
             打开 GitHub 新建仓库 <ArrowUpRight size={15} />
           </button>
+          {!native && s.repo === 'prodthinkpm/OpenGame' && (
+            <a className="plain accent" href="./admin/">
+              投稿审核后台 <ArrowUpRight size={15} />
+            </a>
+          )}
         </div>
       )}
     </>

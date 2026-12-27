@@ -1,36 +1,74 @@
 name: Publish community catalog
+run-name: OpenGame ${{ inputs.operation || 'publish' }} ${{ inputs.request || github.run_number }}
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: 发布站点、隔离演练或处理后台审核请求
+        type: choice
+        options: [publish, dry-run, approve, changes, reject]
+        default: publish
+      number:
+        type: string
+      snapshot:
+        type: string
+      reason:
+        type: string
+      request:
+        type: string
   push:
     branches: [main]
-    paths: ['catalog/**','src/**','shared/**','public/**','scripts/**','examples/**','index.html','package*.json']
+    paths: ['catalog/**','src/**','admin/**','shared/**','public/**','scripts/**','examples/**','index.html','vite.config.ts','package*.json']
 concurrency:
   group: pages
   cancel-in-progress: false
-permissions:
-  contents: read
+permissions: {}
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || vars.OPENGAME_PAGES == 'true'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'prodthinkpm/OpenGame' &&
+      github.repository_id == '1513629029' && github.repository_owner_id == '274960443' &&
+      github.actor_id == '274960443' && github.actor == 'prodthinkpm' &&
+      github.triggering_actor == 'prodthinkpm' &&
+      (github.event_name == 'workflow_dispatch' || vars.OPENGAME_PAGES == 'true')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Verify owner, submission and release
+        if: inputs.operation && inputs.operation != 'publish'
+        run: node scripts/moderate.mjs prepare
       - run: npm run check
         env:
           OPENGAME_REPOSITORY: ${{ github.repository }}
+      - name: Recheck submission against built catalog
+        if: inputs.operation && inputs.operation != 'publish'
+        run: node scripts/moderate.mjs verify
+      - name: Commit reviewed files only
+        if: inputs.operation == 'approve' || inputs.operation == 'changes' || inputs.operation == 'reject'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Review OpenGame submission (run $GITHUB_RUN_ID)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
       - uses: actions/upload-pages-artifact@v4
+        if: "!inputs.operation || inputs.operation == 'publish' || inputs.operation == 'approve'"
         with:
           path: dist
   deploy:
     needs: build
+    if: "!inputs.operation || inputs.operation == 'publish' || inputs.operation == 'approve'"
     permissions:
       pages: write
       id-token: write
@@ -41,3 +79,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  feedback:
+    needs: [build, deploy]
+    if: >-
+      always() && needs.build.result == 'success' &&
+      ((inputs.operation == 'approve' && needs.deploy.result == 'success') ||
+        inputs.operation == 'changes' || inputs.operation == 'reject')
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reply on the reviewed issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/review-feedback.mjs

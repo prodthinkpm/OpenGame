@@ -13,7 +13,7 @@ body:
     id: manifest
     attributes:
       label: OpenGame 清单
-      description: 在开发者中心导出 JSON，然后把全文粘贴到这里。请勿包含密钥、签名链接或其他隐私信息。
+      description: 将开发者中心导出的 JSON 全文粘贴到这里，无需另加代码块。只传附件无法自动识别。所有内容公开，请勿包含密钥或其他隐私信息。
       render: json
     validations:
       required: true

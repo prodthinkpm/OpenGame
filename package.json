@@ -11,6 +11,7 @@
     "node": ">=22.14"
   },
   "scripts": {
+    "admin": "npm run build && node scripts/admin-local.mjs",
     "dev": "vite --host 127.0.0.1",
     "start": "npm run build && electron .",
     "build": "node scripts/catalog.mjs build && tsc --noEmit && vite build",

@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { gameSchema, catalogSchema, slug, prettyError, apiURL, repository } from '../shared/protocol.mjs'
+import { gameSchema, catalogSchema, slug, prettyError, repository } from '../shared/protocol.mjs'
+import { releaseEndpoint, verifyRelease } from '../shared/submission.mjs'
 import { digest } from '../desktop/library.mjs'
 import { fetchJSON } from '../desktop/transfer.mjs'
 import { buildNotices } from './notices.mjs'
@@ -37,6 +38,8 @@ function generate() {
   const cfg = read('catalog/community.json')
   if (process.env.OPENGAME_REPOSITORY) cfg.repo = repository.parse(process.env.OPENGAME_REPOSITORY)
   const out = catalogSchema.parse({ ...cfg, games })
+  if (Buffer.byteLength(JSON.stringify(out, null, 2) + '\n') > 6 * 1024 ** 2)
+    throw Error('社区目录超过客户端 6 MiB 上限')
   if (cmd === 'build') {
     mkdirSync('public', { recursive: true })
     save('public/catalog.json', out)
@@ -56,20 +59,8 @@ try {
     })
   } else if (cmd === 'verify') {
     const game = load(id)
-    const release = await fetchJSON(apiURL(game.repo, game.tag))
-    if (release.tag_name !== game.tag || release.prerelease || release.draft)
-      throw Error('请选正式发布版本')
-    for (const a of game.assets) {
-      const target = release.assets.find((r) => r.name === a.name)
-      if (
-        !target ||
-        target.state !== 'uploaded' ||
-        target.size !== a.size ||
-        target.digest !== 'sha256:' + a.sha256
-      )
-        throw Error(a.name + ' 与 GitHub 发布记录不符')
-      console.log('OK', a.name)
-    }
+    verifyRelease(game, await fetchJSON(releaseEndpoint(game)))
+    for (const a of game.assets) console.log('OK', a.name)
   } else if (cmd === 'build' || cmd === 'check') {
     generate()
     if (cmd === 'build') await buildExamples()

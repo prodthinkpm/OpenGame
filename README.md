@@ -52,6 +52,8 @@ npm start
 
 ## 目录和发行
 
+- [开发者中心](https://prodthinkpm.github.io/OpenGame/#/developer) 生成清单后，把 JSON 全文粘贴到[游戏投稿表单](https://github.com/prodthinkpm/OpenGame/issues/new?template=game.yml)。请勿上传凭证或隐私数据。
+- [投稿审核后台](https://prodthinkpm.github.io/OpenGame/admin/) 仅限仓库所有者，批准后由 GitHub Actions 发布到 Pages。维护者也可在可信源码目录运行 `npm run admin`，使用本机 GitHub CLI 身份。
 - [开发者投稿、版本约定、社区审核和部署](docs/发行与运营.md)
 - [客户端实现、数据位置和安全边界](docs/技术说明.md)
 - [封面生成提示词和文件对应关系](docs/art.md)
