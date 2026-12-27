@@ -13,3 +13,7 @@ public/studio.json
 public/catalog.json
 public/OpenGame-LICENSE.txt
 public/OpenGame-NOTICES.txt
+
+# Local-only Studio previews and generated cover art
+/examples/local/
+/public/art/local-*.webp

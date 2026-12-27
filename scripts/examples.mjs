@@ -1,7 +1,47 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs'
 import yazl from 'yazl'
+import { z } from 'zod'
+import { assetSchema, gameSchema, slug } from '../shared/protocol.mjs'
 import { digest } from '../desktop/library.mjs'
+
 import { arcade } from '../shared/arcade.mjs'
+
+// Optional local previews use the offline Studio entry, never a community executable.
+const localStudio = z.strictObject({
+  ...gameSchema.shape,
+  subtitle: z.string().max(80).optional(),
+  repo: z.literal(''),
+  art: slug,
+  assets: z.tuple([
+    z.strictObject({
+      ...assetSchema.shape,
+      platform: z.literal('any'),
+      arch: z.literal('any'),
+      entry: z.literal('index.html'),
+    }),
+  ]),
+})
+
+function includeLocalPreviews(games) {
+  const dir = 'examples/local'
+  if (process.env.CI || !existsSync(dir + '/studio.json')) return
+  const previews = z.array(localStudio).parse(JSON.parse(readFileSync(dir + '/studio.json', 'utf8')))
+  const ids = new Set(arcade.map((game) => game.id))
+  for (const game of previews) {
+    const [asset] = game.assets
+    if (ids.has(game.id) || asset.name !== game.id + '-' + game.version + '.zip')
+      throw Error('本地试玩 ID 重复或包名与版本不匹配：' + game.id)
+    ids.add(game.id)
+    const bytes = readFileSync(dir + '/samples/' + asset.name)
+    if (bytes.length !== asset.size || digest(bytes) !== asset.sha256)
+      throw Error('本地试玩包大小或摘要不符：' + game.id)
+    const cover = 'local-' + game.id
+    copyFileSync(dir + '/art/' + game.art + '.webp', 'public/art/' + cover + '.webp')
+    game.art = cover
+    writeFileSync('public/samples/' + asset.name, bytes)
+  }
+  games.splice(2, 0, ...previews)
+}
 
 async function writeZip(zip, name) {
   const chunks = []
@@ -85,6 +125,7 @@ export async function buildExamples() {
   writeFileSync('public/samples/play/index.html', index)
   bundle.addBuffer(index, 'index.html', options)
   await writeZip(bundle, 'OpenGame-Arcade.zip')
+  includeLocalPreviews(games)
   writeFileSync('public/studio.json', JSON.stringify(games, null, 2) + '\n')
   console.log('打包', arcade.length, '款即玩游戏，安装目录包含', games.length, '款 Studio 作品')
 }
