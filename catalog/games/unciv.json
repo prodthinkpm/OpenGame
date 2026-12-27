@@ -1,0 +1,29 @@
+{
+  "id": "unciv",
+  "title": "Unciv",
+  "repo": "yairm210/Unciv",
+  "author": "yairm210",
+  "tags": [
+    "策略",
+    "回合制",
+    "模拟经营"
+  ],
+  "summary": "带领你的文明从小小的城邦起步，在六角地图上探索、发展与外交。",
+  "description": "桌面通用 JAR。需要预先安装兼容的 Java 运行环境，建议使用 Java 17 或更高版本。",
+  "ai": "原项目未在本目录声明，封面为 AI 创作的题材示意图。",
+  "art": "unciv",
+  "tag": "5.0.10",
+  "version": "5.0.10",
+  "date": "2026-12-26",
+  "changes": "提升 CPU 性能，改进百科搜索、多人游戏与模组管理，修复了部分国际化问题并更新多种语言翻译。",
+  "assets": [
+    {
+      "platform": "any",
+      "arch": "any",
+      "name": "Unciv.jar",
+      "entry": "Unciv.jar",
+      "size": 58347755,
+      "sha256": "71eb1ccfd0eccc31915ed0246d88f5a484ddbb81d04f15021a7186d658ce8d46"
+    }
+  ]
+}

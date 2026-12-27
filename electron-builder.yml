@@ -1,0 +1,32 @@
+appId: community.opengame.launcher
+productName: OpenGame
+artifactName: OpenGame-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - shared/**/*
+  - desktop/**/*
+  - package.json
+asar: true
+npmRebuild: false
+publish: null
+mac:
+  category: public.app-category.games
+  target: [zip, dmg]
+  identity: null
+  icon: build/icon.png
+win:
+  target: [zip]
+  icon: build/icon.png
+linux:
+  category: Game
+  target: [tar.gz]
+  icon: build/icon.png
+afterPack: scripts/sign-mac.cjs
+extraResources:
+  - from: public/OpenGame-LICENSE.txt
+    to: OpenGame-LICENSE.txt
+  - from: public/OpenGame-NOTICES.txt
+    to: OpenGame-NOTICES.txt

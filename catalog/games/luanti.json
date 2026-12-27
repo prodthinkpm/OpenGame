@@ -1,0 +1,45 @@
+{
+  "id": "luanti",
+  "title": "Luanti",
+  "repo": "luanti-org/luanti",
+  "author": "luanti-org",
+  "tags": [
+    "沙盒",
+    "建造",
+    "探索"
+  ],
+  "summary": "搭建自己的体素世界，或与伙伴一起探索社区创造的方块大陆。",
+  "description": "这是开源体素游戏平台。安装后需在 Luanti 内的内容浏览器中选择并下载玩法包，也可以连接已有服务器。",
+  "ai": "原项目未在本目录声明，封面为 AI 创作的题材示意图。",
+  "art": "luanti",
+  "tag": "5.18.1",
+  "version": "5.18.1",
+  "date": "2026-12-01",
+  "changes": "本次补丁修复了影响客户端的安全问题。建议使用最新版本，完整变更记录可从作者发布页查看。",
+  "assets": [
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "name": "luanti-5.18.1-win64.zip",
+      "entry": "luanti-5.18.1-win64/bin/luanti.exe",
+      "size": 17822232,
+      "sha256": "f83e985f3cad0ea69bc121086a15f2fdb726f282ff5e429fe998df91fa33d2fc"
+    },
+    {
+      "platform": "macos",
+      "arch": "arm64",
+      "name": "luanti_5.18.1_macos12.3_arm64.zip",
+      "entry": "luanti.app",
+      "size": 13713436,
+      "sha256": "97d520040c8ac7079b7e085a129be15691c088e0396d00add248603a1891d673"
+    },
+    {
+      "platform": "macos",
+      "arch": "x64",
+      "name": "luanti_5.18.1_macos12.3_x86_64.zip",
+      "entry": "luanti.app",
+      "size": 14353828,
+      "sha256": "f27d22eb62971e3678e7aa114b8bde799e064e4b8fd39d1634ccdc7032197292"
+    }
+  ]
+}

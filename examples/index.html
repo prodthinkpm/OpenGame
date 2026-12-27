@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'"
+    />
+    <title>GAME_TITLE</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0c0f14;
+        color: white;
+        font: 15px system-ui;
+        height: 100vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      main {
+        width: min(100vw, 177.778vh);
+        aspect-ratio: 16/9;
+        position: relative;
+        overflow: hidden;
+        background: #111;
+      }
+      canvas,
+      section {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+      }
+      section {
+        background:
+          linear-gradient(90deg, #050910ee, #080d1555),
+          url('./cover.webp') center/cover;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        padding: 8%;
+      }
+      [hidden] {
+        display: none;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 68px);
+        margin: 0.25em 0;
+      }
+      small {
+        letter-spacing: 0.23em;
+        font-weight: 700;
+        color: #aaffdc;
+      }
+      p {
+        margin: 0 0 1.4em;
+        line-height: 1.95;
+        width: 55%;
+        min-width: 300px;
+        text-shadow: 1px 2px 4px #101010;
+      }
+      button {
+        border: 0;
+        border-radius: 8px;
+        background: #62edb8;
+        color: #08241c;
+        padding: 14px 26px;
+        font: bold 16px system-ui;
+        cursor: pointer;
+      }
+      footer {
+        font-size: 13px;
+        position: absolute;
+        bottom: 6%;
+        color: #d9dfec;
+      }
+    </style>
+  </head>
+  <body data-game="ART_ID">
+    <main>
+      <canvas width="1280" height="720"></canvas>
+      <section>
+        <small>OPENGAME　 /　 STUDIO</small>
+        <h1>GAME_TITLE</h1>
+        <p>PLAY_GUIDE</p>
+        <button>开始游戏　↵</button>
+        <footer></footer>
+      </section>
+    </main>
+    <script src="./play.js"></script>
+  </body>
+</html>

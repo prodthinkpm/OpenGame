@@ -1,0 +1,17 @@
+name: 反馈、申诉或撤回
+description: 报告失效链接、兼容性问题、作品权利或审核异议
+title: "[反馈] "
+body:
+  - type: input
+    id: id
+    attributes:
+      label: 游戏 ID 和版本
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 情况说明与建议处理方式
+      description: 请勿公开漏洞利用细节、私人证件、令牌或其他敏感信息。
+    validations:
+      required: true

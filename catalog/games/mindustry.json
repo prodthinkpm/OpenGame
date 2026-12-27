@@ -1,0 +1,29 @@
+{
+  "id": "mindustry",
+  "title": "Mindustry",
+  "repo": "Anuken/Mindustry",
+  "author": "Anuken",
+  "tags": [
+    "自动化",
+    "塔防",
+    "策略"
+  ],
+  "summary": "从第一条传送带开始，建立工厂、运送矿物，抵御一波波敌袭。",
+  "description": "桌面通用 JAR。需要预先安装兼容的 Java 运行环境，建议使用 Java 17 或更高版本。",
+  "ai": "原项目未在本目录声明，封面为 AI 创作的题材示意图。",
+  "art": "mindustry",
+  "tag": "v160.9",
+  "version": "160.9",
+  "date": "2026-12-21",
+  "changes": "修复了多处崩溃、护盾生命值计算和单位瞄准问题。还修正了地图测试时的名称与部分视觉效果。",
+  "assets": [
+    {
+      "platform": "any",
+      "arch": "any",
+      "name": "Mindustry.jar",
+      "entry": "Mindustry.jar",
+      "size": 88584607,
+      "sha256": "6ba1e7d9464d212eba7b1aa1808a1812b9924c0be766faa4a54a2f1511fb31a1"
+    }
+  ]
+}

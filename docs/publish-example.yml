@@ -1,0 +1,36 @@
+# 可选示例，放在游戏开发者仓库的 .github/workflows/game-release.yml。
+# 请先让你自己的构建流程产生 artifacts/ 中的便携包。此处假定文件已存在。
+name: Prepare a game release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 已存在的正式标签，例如 v1.2.0
+        required: true
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+      - name: Check artifacts and create a draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v?[0-9]+([.][0-9]+){1,3}$ ]]
+          shopt -s nullglob
+          assets=(artifacts/*.zip artifacts/*.jar artifacts/*.AppImage)
+          (( ${#assets[@]} > 0 ))
+          for file in "${assets[@]}"; do
+            bytes=$(stat --format=%s "$file")
+            (( bytes > 0 && bytes < 2147483648 ))
+          done
+          sha256sum "${assets[@]}" > SHA256SUMS
+          gh release create "$TAG" --verify-tag --draft --title "$TAG" --generate-notes "${assets[@]}" SHA256SUMS

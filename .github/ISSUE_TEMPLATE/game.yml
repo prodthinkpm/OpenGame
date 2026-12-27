@@ -1,0 +1,32 @@
+name: 游戏投稿或更新
+description: 提交 GitHub Release 和 OpenGame 清单供社区审核
+title: "[投稿] "
+body:
+  - type: input
+    id: release
+    attributes:
+      label: 正式版本地址
+      placeholder: https://github.com/owner/repo/releases/tag/v1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: manifest
+    attributes:
+      label: OpenGame 清单
+      description: 在开发者中心导出 JSON，然后把全文粘贴到这里。请勿包含密钥、签名链接或其他隐私信息。
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: 启动方法、测试平台、依赖、联网及存档
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 发行确认
+      options:
+        - label: 我有权发行此作品与素材，已如实披露 AI、外部依赖及联网行为。
+          required: true

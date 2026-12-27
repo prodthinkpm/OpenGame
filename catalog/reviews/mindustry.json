@@ -1,0 +1,6 @@
+{
+  "state": "approved",
+  "sha256": "9590e77fde162eae691fe9c3c4e352b10abcd9684a20d128a2b4c3be88489af2",
+  "reason": "已核对 GitHub 正式版本、附件、摘要和中文版本摘要。未审计第三方代码。",
+  "date": "2026-12-27T10:34:12.226Z"
+}

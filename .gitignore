@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.work/
+dist/
+release/
+*.log
+.env*
+playwright-report/
+test-results/
+out/
+public/samples/
+public/studio.json
+public/catalog.json
+public/OpenGame-LICENSE.txt
+public/OpenGame-NOTICES.txt

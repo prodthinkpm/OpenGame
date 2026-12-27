@@ -1,0 +1,45 @@
+{
+  "id": "crawl",
+  "title": "地牢探险 DCSS",
+  "repo": "crawl/crawl",
+  "author": "crawl",
+  "tags": [
+    "角色扮演",
+    "Roguelike",
+    "回合制"
+  ],
+  "summary": "深入每次都不同的地牢，学习法术、寻找宝物，带着佐特宝珠活着回来。",
+  "description": "Dungeon Crawl Stone Soup 图形版。每一次移动都是一个回合，遇到危险时可以停下来考虑下一步。",
+  "ai": "原项目未在本目录声明，封面为 AI 创作的题材示意图。",
+  "art": "crawl",
+  "tag": "0.35.0",
+  "version": "0.35.0",
+  "date": "2026-12-04",
+  "changes": "新增与四风有关的半人马种族、两个变形职业背景和新区域 Gulch。调整多位神祇的机制，也增加了一批可在地牢中拾取的神器。",
+  "assets": [
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "name": "dcss-0.35.0-linux-tiles.x86_64.AppImage",
+      "entry": "dcss-0.35.0-linux-tiles.x86_64.AppImage",
+      "size": 37693944,
+      "sha256": "cdceacdd41c3e074a210078f3068f7050846965ddc6c519fc8eeb2631967a849"
+    },
+    {
+      "platform": "macos",
+      "arch": "any",
+      "name": "dcss-0.35.0-macos-tiles-universal.zip",
+      "entry": "Dungeon Crawl Stone Soup - Tiles.app",
+      "size": 39611639,
+      "sha256": "55f5d405f0e0981e265f17a274196243cb86346a158e81887d86ac02f8a71512"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "name": "dcss-0.35.0-win32-tiles.zip",
+      "entry": "stone_soup-tiles-0.35/crawl.exe",
+      "size": 27388378,
+      "sha256": "48972645ffefe69b3f891177c78d233eafb2b21ab66f24b96b80492d9f85fd96"
+    }
+  ]
+}
