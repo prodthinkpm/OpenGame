@@ -1,3 +1,4 @@
+import { arcade } from '../shared/arcade.mjs'
 import { _electron as electron } from 'playwright'
 import { mkdtemp, mkdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -61,6 +62,23 @@ try {
     console.log('OK installed and played', title)
   }
   await snap('downloads')
+  await btn('即点即玩').click()
+  const refused = await p.evaluate(() => window.openGame.invoke('arcade', '../admin'))
+  assert.match(refused.error, /未知试玩/)
+  for (const { title } of arcade) {
+    const opening = app.waitForEvent('window', { timeout: 30000 })
+    await btn('试玩' + title).click()
+    const game = await opening
+    handle(game)
+    await game.click('#start')
+    await game.waitForTimeout(170)
+    assert.equal(await game.title(), title)
+    assert.equal(await game.evaluate(() => typeof window.openGame), 'undefined')
+    await game.keyboard.press('Escape')
+    await game.getByText('暂停中').waitFor()
+    await game.close()
+    console.log('OK instant play', title)
+  }
   await p.locator('.nav').filter({ hasText: '我的游戏库' }).click()
   await p.locator('.cardTitle').filter({ hasText: '风屿行者' }).click()
   await snap('details')

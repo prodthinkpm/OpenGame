@@ -18,6 +18,8 @@ import {
   X,
 } from 'lucide-react'
 import { go, hasUpdate, native, os, phases, pick, size, openExternal, type Game, type Task } from './model'
+import { QuickPlay } from './Arcade'
+import { arcadeFor } from '../shared/arcade.mjs'
 import { Cover, Empty, Grid, HeartButton, MainButton, useUI, UpdateCheck } from './ui'
 
 export function Home() {
@@ -62,6 +64,7 @@ export function Home() {
               )}
             </p>
             <div className="row buttons">
+              {!native && <QuickPlay g={g} hero />}
               <MainButton g={g} hero />
               <HeartButton g={g} />
             </div>
@@ -164,7 +167,7 @@ export function Browse({ view, param, q }: { view: string; param: string; q: str
   if (view === 'source') games = games.filter((g) => g.source === param)
   if (view === 'search')
     games = games.filter((g) =>
-      [g.title, g.subtitle, g.author, g.repo, g.summary, ...g.tags]
+      [g.title, g.subtitle, g.author, g.repo, g.summary, arcadeFor(g)?.title, ...g.tags]
         .join(' ')
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
@@ -290,10 +293,12 @@ export function Details({ g }: { g?: Game }) {
           </div>
           <h1>{g.title}</h1>
           <p>{g.summary}</p>
-          <div className="row">
+          <div className="row wrap">
+            {studio && !item && <QuickPlay g={g} />}
             <MainButton g={g} />
             <HeartButton g={g} />
           </div>
+          {!studio && <QuickPlay g={g} />}
         </div>
       </div>
       {item && (

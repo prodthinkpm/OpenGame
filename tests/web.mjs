@@ -1,3 +1,4 @@
+import { checkArcade } from './arcade-web.mjs'
 import { chromium } from 'playwright'
 import { adminChecks } from './admin-web.mjs'
 import { preview } from 'vite'
@@ -54,11 +55,12 @@ try {
     p.waitForEvent('download'),
     p.locator('dialog a[download]').click(),
   ])
-  assert.equal(download.suggestedFilename(), 'wind-1.0.0.zip')
+  assert.equal(download.suggestedFilename(), 'wind-1.1.0.zip')
   await p.getByLabel('关闭').click()
   await p.getByLabel('搜索游戏').fill('沙盒')
   await p.getByText('Luanti', { exact: true }).click()
   await p.getByText('发行信息').waitFor()
+  await checkArcade(p, base, dir)
   assert.deepEqual(errors, [])
   console.log('OK production site: 27 desktop/mobile routes, download and search')
 } finally {

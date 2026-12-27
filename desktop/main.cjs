@@ -55,35 +55,39 @@ function create() {
   })
   main.loadURL(home)
 }
+function launchStudio(file, title, partition) {
+  const win = new BrowserWindow({
+    width: 1100,
+    height: 700,
+    minWidth: 690,
+    minHeight: 460,
+    backgroundColor: '#111620',
+    title,
+    webPreferences: {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+      partition,
+    },
+  })
+  restrict(win)
+  win.webContents.session.setPermissionRequestHandler((_w, _p, cb) => cb(false))
+  win.webContents.session.webRequest.onBeforeRequest((d, cb) =>
+    cb({ cancel: !d.url.startsWith(pathToFileURL(dirname(file)).href + '/') }),
+  )
+  const closed = new Promise((resolve) => win.once('closed', resolve))
+  return win
+    .loadFile(file)
+    .then(() => ({ closed }))
+    .catch((e) => {
+      win.close()
+      throw e
+    })
+}
+
 function launch(file, item) {
   if (item.source === 'studio') {
-    const win = new BrowserWindow({
-      width: 1100,
-      height: 700,
-      minWidth: 690,
-      minHeight: 460,
-      backgroundColor: '#111620',
-      title: item.current.game.title,
-      webPreferences: {
-        sandbox: true,
-        contextIsolation: true,
-        nodeIntegration: false,
-        partition: 'persist:sample-' + item.key,
-      },
-    })
-    restrict(win)
-    win.webContents.session.setPermissionRequestHandler((_w, _p, cb) => cb(false))
-    win.webContents.session.webRequest.onBeforeRequest((d, cb) =>
-      cb({ cancel: !d.url.startsWith(pathToFileURL(dirname(file)).href + '/') }),
-    )
-    const closed = new Promise((resolve) => win.once('closed', resolve))
-    return win
-      .loadFile(file)
-      .then(() => ({ closed }))
-      .catch((e) => {
-        win.close()
-        throw e
-      })
+    return launchStudio(file, item.current.game.title, 'persist:sample-' + item.key)
   }
   let exe = file,
     args = []
@@ -166,7 +170,17 @@ async function boot() {
     )
   svc = new Service(app.getPath('userData'), base, () => main?.webContents.send('state', svc.state()))
   const lib = svc.library
+  const { arcade } = await import('../shared/arcade.mjs')
   const ops = {
+    arcade: async (id) => {
+      const game = arcade.find((entry) => entry.id === id)
+      if (!game) throw Error('未知试玩')
+      await launchStudio(
+        join(base, 'samples', 'play', game.id, 'index.html'),
+        game.title,
+        'persist:arcade-' + game.id,
+      )
+    },
     state: () => svc.state(),
     install: (key, expected) => svc.install(key, expected),
     task: (key, action) => lib.action(key, action),

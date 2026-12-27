@@ -10,6 +10,7 @@ import {
   RefreshCw,
   X,
 } from 'lucide-react'
+import { arcadeFor } from '../shared/arcade.mjs'
 import { art, go, hasUpdate, native, pick, phases, type State, type Game } from './model'
 
 export type Dialog = {
@@ -92,7 +93,10 @@ export function MainButton({ g, hero = false }: { g: Game; hero?: boolean }) {
     )
   if (!native)
     return (
-      <button className="primary" onClick={() => modal({ kind: 'client', game: g })}>
+      <button
+        className={arcadeFor(g) && g.source === 'studio' ? 'secondary' : 'primary'}
+        onClick={() => modal({ kind: 'client', game: g })}
+      >
         <Download size={18} />
         获取游戏
       </button>

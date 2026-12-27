@@ -10,6 +10,7 @@ import {
   Compass,
   Download,
   FolderOpen,
+  Gamepad2,
   Heart,
   LayoutGrid,
   LibraryBig,
@@ -45,6 +46,7 @@ import {
   type State,
 } from './model'
 import { UI, useUI, Modal, type Dialog, UpdateCheck } from './ui'
+import { Arcade } from './Arcade'
 import { Home, Browse, Downloads, Details } from './Store'
 import { Developer, Sources } from './Developer'
 import { compare, prettyError, releaseURL } from '../shared/protocol.mjs'
@@ -184,6 +186,8 @@ function App() {
     switch (current) {
       case 'discover':
         return <Home />
+      case 'arcade':
+        return <Arcade />
       case 'downloads':
         return <Downloads />
       case 'game':
@@ -209,6 +213,7 @@ function App() {
         <nav>
           {nav('discover', <Compass />, '发现游戏')}
           {nav('all', <LayoutGrid />, '全部游戏')}
+          {nav('arcade', <Gamepad2 />, '即点即玩')}
           {nav('library', <LibraryBig />, '我的游戏库', Object.keys(s.items).length)}
           {nav('wishlist', <Heart />, '心愿单', s.games.filter((g) => wish[g.key] && !g.hidden).length)}
           {nav('downloads', <Download />, '下载管理', count)}
