@@ -33,6 +33,29 @@ jobs:
       - run: npm run package -- ${{ matrix.flags }}
         env:
           OPENGAME_REPOSITORY: ${{ github.repository }}
+      - name: Test the macOS disk image
+        if: runner.os == 'macOS'
+        run: |
+          volume="$RUNNER_TEMP/OpenGame"
+          hdiutil attach -nobrowse -readonly -mountpoint "$volume" release/*.dmg
+          trap 'hdiutil detach "$volume"' EXIT
+          codesign --verify --strict --deep "$volume/OpenGame.app"
+          node tests/packaged.mjs "$volume/OpenGame.app/Contents/MacOS/OpenGame"
+      - name: Test the Windows portable ZIP
+        if: runner.os == 'Windows'
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'OpenGame'
+          Expand-Archive -LiteralPath (Get-Item release/*-win-x64.zip).FullName -DestinationPath $folder
+          node tests/packaged.mjs (Join-Path $folder 'OpenGame.exe')
+      - name: Test the Linux archive
+        if: runner.os == 'Linux'
+        run: |
+          folder="$RUNNER_TEMP/OpenGame"
+          mkdir "$folder"
+          tar -xzf release/*.tar.gz -C "$folder"
+          executable=$(find "$folder" -type f -name opengame -print -quit)
+          test -x "$executable"
+          xvfb-run -a node tests/packaged.mjs "$executable"
       - uses: actions/upload-artifact@v4
         with:
           name: OpenGame-${{ matrix.name }}

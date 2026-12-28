@@ -2,38 +2,40 @@
 
 OpenGame 是一套面向免费独立 PC 游戏和 AI 创作的社区目录与桌面客户端。开发者在自己的公开 GitHub Releases 上发布游戏。社区维护版本清单和收录规则，玩家从作者仓库直接下载。
 
-**[十款小游戏在线玩](https://prodthinkpm.github.io/OpenGame/#/arcade)　·　[下载离线合集](https://prodthinkpm.github.io/OpenGame/samples/OpenGame-Arcade.zip)　·　[打开游戏目录](https://prodthinkpm.github.io/OpenGame/)**　·　[客户端与 SHA-256 校验值](https://github.com/prodthinkpm/OpenGame/releases/tag/v0.2.0)　·　[反馈问题](https://github.com/prodthinkpm/OpenGame/issues/new/choose)
+**[十款小游戏在线玩](https://prodthinkpm.github.io/OpenGame/#/arcade)　·　[下载离线合集](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/OpenGame-Arcade.zip)　·　[打开游戏目录](https://prodthinkpm.github.io/OpenGame/)**　·　[客户端与 SHA-256 校验值](https://github.com/prodthinkpm/OpenGame/releases/tag/v0.3.0)　·　[反馈问题](https://github.com/prodthinkpm/OpenGame/issues/new/choose)
 
 ![OpenGame 客户端截图](docs/client.png)
 
-## 下载公开测试版 v0.2.0
+## 下载公开测试版 v0.3.0
 
 | 系统 | 安装包 | 启动方式 |
 | --- | --- | --- |
-| Windows x64 | [下载 ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/OpenGame-0.2.0-win-x64.zip) | 完整解压后运行 `OpenGame.exe` |
-| macOS Apple Silicon | [下载 DMG](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/OpenGame-0.2.0-mac-arm64.dmg) | 打开磁盘映像，将 OpenGame 拖到应用程序文件夹 |
-| Linux x64 | [下载 tar.gz](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/OpenGame-0.2.0-linux-x64.tar.gz) | 解压后运行 `./opengame` |
+| Windows x64 | [下载 ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/OpenGame-0.3.0-win-x64.zip) | 完整解压后运行 `OpenGame.exe` |
+| macOS Apple Silicon | [下载 DMG](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/OpenGame-0.3.0-mac-arm64.dmg) | 打开磁盘映像，将 OpenGame 拖到应用程序文件夹 |
+| Linux x64 | [下载 tar.gz](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/OpenGame-0.3.0-linux-x64.tar.gz) | 解压后运行 `./opengame` |
 
-当前版本已在 Apple Silicon Mac 测试。macOS 版使用本地临时签名，未经 Apple 公证。Windows 版未签名。Windows 和 Linux 版尚未在对应系统实机验证。遇到系统拦截请保留安全保护，可选择从源码运行或使用网页目录。
+macOS 版使用本地临时签名，未经 Apple 公证。Windows 版未签名。遇到系统拦截请保留安全保护，可选择从源码运行或使用网页目录。
 
 ## 即点即玩
 
-网页版和最新源码构建在「即点即玩」提供十款单人游戏，已发布的 v0.2.0 桌面包保留原来的九款。可以使用键鼠或触屏操作，Esc 或右上角的暂停按钮可以查看说明、继续或重玩。最高分保存在当前设备。网页端可下载单款 ZIP 或整个合集，完整解压后打开最外层的 `index.html` 即可离线游玩。构建后也可以直接打开 `dist/samples/play/index.html`。
+网页版和 v0.3.0 桌面客户端都提供十款单人游戏。打开「即点即玩 → 月轨反应堆」即可离线游玩 Lunar Reactor 1.2.0。游戏首次启动时跟随系统语言，按 Esc 或点右上角暂停按钮可切换简体中文和英文，选择随游戏进度保存在本机。
+
+其他游戏也支持键鼠或触屏操作，按 Esc 可查看说明、继续或重玩。网页端可下载单款 ZIP 或整个合集，完整解压后打开最外层的 `index.html` 即可离线游玩。构建后也可以直接打开 `dist/samples/play/index.html`。
 
 ![九款游戏实机画面](docs/arcade.png)
 
 | 点击游戏名试玩 | 本局目标 | 单独下载 |
 | --- | --- | --- |
-| [风屿行者](https://prodthinkpm.github.io/OpenGame/samples/play/wind/index.html) | 在三片空域二段跳，收集十二枚风晶并开启星门 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/wind-1.1.0.zip) |
-| [霓虹疾驰](https://prodthinkpm.github.io/OpenGame/samples/play/neon/index.html) | 变道、收集电芯、冲刺，通过两公里夜间赛道 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/neon-1.1.0.zip) |
-| [麦田小筑](https://prodthinkpm.github.io/OpenGame/samples/play/farm/index.html) | 依据集市价格安排播种与浇水，在十二天内攒够 240 金 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/farm-1.1.0.zip) |
-| [墨影江湖](https://prodthinkpm.github.io/OpenGame/samples/play/blade/index.html) | 把握格挡时机，挡住十五次进攻 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/blade-1.1.0.zip) |
-| [孤星远航](https://prodthinkpm.github.io/OpenGame/samples/play/orbit/index.html) | 收集武器升级，穿越陨石带后击败母舰 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/orbit-1.1.0.zip) |
-| [月轨反应堆 · Lunar Reactor](https://prodthinkpm.github.io/OpenGame/samples/play/lunar-reactor/index.html) | 按住空格蓄力，松开齐射，暂停菜单可切换简体中文和英文 | [ZIP](https://prodthinkpm.github.io/OpenGame/samples/lunar-reactor-1.2.0.zip) |
-| [余烬密窟](https://prodthinkpm.github.io/OpenGame/samples/play/ember/index.html) | 穿过三层随机地宫，寻找钥匙并击退守卫 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/ember-1.0.0.zip) |
-| [方屿工坊](https://prodthinkpm.github.io/OpenGame/samples/play/isles/index.html) | 采集方块连通两岸，或自由建造并在本机保存 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/isles-1.0.0.zip) |
-| [熔流防线](https://prodthinkpm.github.io/OpenGame/samples/play/forge/index.html) | 连接矿脉、升级炮塔，保卫熔炉六波 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/forge-1.0.0.zip) |
-| [潮汐城邦](https://prodthinkpm.github.io/OpenGame/samples/play/tides/index.html) | 经营领地并抢先建造大灯塔 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/tides-1.0.0.zip) |
+| [风屿行者](https://prodthinkpm.github.io/OpenGame/samples/play/wind/index.html) | 在三片空域二段跳，收集十二枚风晶并开启星门 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/wind-1.1.0.zip) |
+| [霓虹疾驰](https://prodthinkpm.github.io/OpenGame/samples/play/neon/index.html) | 变道、收集电芯、冲刺，通过两公里夜间赛道 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/neon-1.1.0.zip) |
+| [麦田小筑](https://prodthinkpm.github.io/OpenGame/samples/play/farm/index.html) | 依据集市价格安排播种与浇水，在十二天内攒够 240 金 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/farm-1.1.0.zip) |
+| [墨影江湖](https://prodthinkpm.github.io/OpenGame/samples/play/blade/index.html) | 把握格挡时机，挡住十五次进攻 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/blade-1.1.0.zip) |
+| [孤星远航](https://prodthinkpm.github.io/OpenGame/samples/play/orbit/index.html) | 收集武器升级，穿越陨石带后击败母舰 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/orbit-1.1.0.zip) |
+| [月轨反应堆 · Lunar Reactor](https://prodthinkpm.github.io/OpenGame/samples/play/lunar-reactor/index.html) | 按住空格蓄力，松开齐射，暂停菜单可切换简体中文和英文 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/lunar-reactor-1.2.0.zip) |
+| [余烬密窟](https://prodthinkpm.github.io/OpenGame/samples/play/ember/index.html) | 穿过三层随机地宫，寻找钥匙并击退守卫 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/ember-1.0.0.zip) |
+| [方屿工坊](https://prodthinkpm.github.io/OpenGame/samples/play/isles/index.html) | 采集方块连通两岸，或自由建造并在本机保存 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/isles-1.0.0.zip) |
+| [熔流防线](https://prodthinkpm.github.io/OpenGame/samples/play/forge/index.html) | 连接矿脉、升级炮塔，保卫熔炉六波 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/forge-1.0.0.zip) |
+| [潮汐城邦](https://prodthinkpm.github.io/OpenGame/samples/play/tides/index.html) | 经营领地并抢先建造大灯塔 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.3.0/tides-1.0.0.zip) |
 
 [《月轨反应堆》](https://github.com/prodthinkpm/lunar-reactor) 由 prodthinkpm 制作，按 T 可试射最多 120 颗弹珠。其他九款由 OpenGame Studio 提供。后四款可从对应题材的「开源精选」详情页进入，和各开源项目的下载、版本及存档相互独立。
 
@@ -67,7 +69,7 @@ npm start
 | `npm run package -- --mac --arm64` | 生成本机 Apple Silicon ZIP、DMG 和应用 |
 | `npm run package -- --win --x64` | 生成 Windows 便携版 ZIP |
 | `npm run package -- --linux --x64` | 生成 Linux tar.gz |
-| `node tests/packaged.mjs` | 在 Mac 上用打包后的应用验证安装与启动，可传应用内可执行文件路径 |
+| `node tests/packaged.mjs` | 在独立临时目录验证打包后的客户端、游戏安装、试玩和语言选择，参数为客户端可执行文件路径，默认使用 macOS 构建 |
 
 `npm run web` 默认使用已安装的 Chrome。持续集成使用 Playwright Chromium。联网测试依赖上游保留相应附件，测试目录在结束时自动清理。
 
