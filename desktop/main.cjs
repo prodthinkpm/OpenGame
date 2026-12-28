@@ -2,7 +2,7 @@ const { app, BrowserWindow, ipcMain, shell, session, Menu } = require('electron'
 const { join, dirname } = require('node:path')
 const { spawn } = require('node:child_process')
 const { pathToFileURL } = require('node:url')
-const { existsSync } = require('node:fs')
+const { existsSync, realpathSync } = require('node:fs')
 
 let main, svc
 const base = join(__dirname, '../dist')
@@ -87,6 +87,9 @@ function launchStudio(file, title, partition) {
 
 function launch(file, item) {
   if (item.source === 'studio') {
+    // Chromium expands Windows 8.3 paths before the per-game URL check.
+    // Resolve the installed entry first so both sides use the same directory.
+    if (process.platform === 'win32') file = realpathSync.native(file)
     return launchStudio(file, item.current.game.title, 'persist:sample-' + item.key)
   }
   let exe = file,
