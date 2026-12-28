@@ -65,11 +65,19 @@ try {
   await btn('即点即玩').click()
   const refused = await p.evaluate(() => window.openGame.invoke('arcade', '../admin'))
   assert.match(refused.error, /未知试玩/)
-  for (const { title } of arcade) {
+  for (const { title, id } of arcade) {
     const opening = app.waitForEvent('window', { timeout: 30000 })
     await btn('试玩' + title).click()
     const game = await opening
     handle(game)
+    if (id === 'lunar-reactor') {
+      await game.click('#pause')
+      await game.click('[data-act="language"]')
+      assert.equal(await game.evaluate(() => typeof window.openGame), 'undefined')
+      await game.close()
+      console.log('OK instant play', title)
+      continue
+    }
     await game.click('#start')
     await game.waitForTimeout(170)
     assert.equal(await game.title(), title)

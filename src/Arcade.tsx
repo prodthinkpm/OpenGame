@@ -50,7 +50,7 @@ export function Arcade() {
         )}
       </div>
       <p className="muted">
-        OpenGame Studio 原创小游戏，点击封面即可开始。
+        点击封面开始游戏。《月轨反应堆》支持简体中文和英文。
         {!native && '也可以下载离线包，解压后打开 index.html。'}
       </p>
       <div className="grid arcade">

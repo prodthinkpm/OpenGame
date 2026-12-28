@@ -197,7 +197,7 @@ export function Browse({ view, param, q }: { view: string; param: string; q: str
       </div>
       {view === 'studio' && (
         <p className="muted">
-          OpenGame Studio 的离线试玩作品，使用 AI 辅助制作。每款游戏的详情页都列出了创作方式和操作说明。
+          这些离线游戏使用 AI 辅助制作。每款游戏的详情页都列出了创作方式和操作说明。
         </p>
       )}
       {view === 'community' && (

@@ -1,3 +1,5 @@
+import lunar from './lunar-reactor.json' with { type: 'json' }
+
 // Only these bundled Studio games can run inside the instant-play window.
 // The community associations identify related genres, never executable paths.
 export const arcade = [
@@ -51,6 +53,7 @@ export const arcade = [
     description:
       '用 WASD 或方向键移动，按住空格射击。也可以拖动飞船自动开火。拾取青色能源升级武器、修复护盾，击碎 24 颗陨石后挑战母舰。',
   },
+  { ...lunar[0], color: '#80f6ff' },
   {
     id: 'ember',
     title: '余烬密窟',
@@ -98,7 +101,7 @@ export const arcade = [
 ].map((game) => ({
   ...game,
   art: game.related?.art ?? game.id,
-  version: game.related ? '1.0.0' : '1.1.0',
+  version: game.version ?? (game.related ? '1.0.0' : '1.1.0'),
 }))
 
 export function arcadeFor(game) {

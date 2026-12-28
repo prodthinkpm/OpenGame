@@ -2,7 +2,7 @@
 
 OpenGame 是一套面向免费独立 PC 游戏和 AI 创作的社区目录与桌面客户端。开发者在自己的公开 GitHub Releases 上发布游戏。社区维护版本清单和收录规则，玩家从作者仓库直接下载。
 
-**[九款小游戏在线玩](https://prodthinkpm.github.io/OpenGame/#/arcade)　·　[下载离线合集](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/OpenGame-Arcade.zip)　·　[打开游戏目录](https://prodthinkpm.github.io/OpenGame/)**　·　[客户端与 SHA-256 校验值](https://github.com/prodthinkpm/OpenGame/releases/tag/v0.2.0)　·　[反馈问题](https://github.com/prodthinkpm/OpenGame/issues/new/choose)
+**[十款小游戏在线玩](https://prodthinkpm.github.io/OpenGame/#/arcade)　·　[下载离线合集](https://prodthinkpm.github.io/OpenGame/samples/OpenGame-Arcade.zip)　·　[打开游戏目录](https://prodthinkpm.github.io/OpenGame/)**　·　[客户端与 SHA-256 校验值](https://github.com/prodthinkpm/OpenGame/releases/tag/v0.2.0)　·　[反馈问题](https://github.com/prodthinkpm/OpenGame/issues/new/choose)
 
 ![OpenGame 客户端截图](docs/client.png)
 
@@ -18,7 +18,7 @@ OpenGame 是一套面向免费独立 PC 游戏和 AI 创作的社区目录与桌
 
 ## 即点即玩
 
-在网页或桌面客户端中打开「即点即玩」，选择九款单人小游戏之一。可以使用键鼠或触屏操作，Esc 或右上角的暂停按钮可以查看说明、继续或重玩。最高分保存在当前设备。网页端可下载单款 ZIP 或整个合集，完整解压后打开最外层的 `index.html` 即可离线游玩。构建后也可以直接打开 `dist/samples/play/index.html`。
+网页版和最新源码构建在「即点即玩」提供十款单人游戏，已发布的 v0.2.0 桌面包保留原来的九款。可以使用键鼠或触屏操作，Esc 或右上角的暂停按钮可以查看说明、继续或重玩。最高分保存在当前设备。网页端可下载单款 ZIP 或整个合集，完整解压后打开最外层的 `index.html` 即可离线游玩。构建后也可以直接打开 `dist/samples/play/index.html`。
 
 ![九款游戏实机画面](docs/arcade.png)
 
@@ -29,12 +29,13 @@ OpenGame 是一套面向免费独立 PC 游戏和 AI 创作的社区目录与桌
 | [麦田小筑](https://prodthinkpm.github.io/OpenGame/samples/play/farm/index.html) | 依据集市价格安排播种与浇水，在十二天内攒够 240 金 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/farm-1.1.0.zip) |
 | [墨影江湖](https://prodthinkpm.github.io/OpenGame/samples/play/blade/index.html) | 把握格挡时机，挡住十五次进攻 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/blade-1.1.0.zip) |
 | [孤星远航](https://prodthinkpm.github.io/OpenGame/samples/play/orbit/index.html) | 收集武器升级，穿越陨石带后击败母舰 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/orbit-1.1.0.zip) |
+| [月轨反应堆 · Lunar Reactor](https://prodthinkpm.github.io/OpenGame/samples/play/lunar-reactor/index.html) | 按住空格蓄力，松开齐射，暂停菜单可切换简体中文和英文 | [ZIP](https://prodthinkpm.github.io/OpenGame/samples/lunar-reactor-1.2.0.zip) |
 | [余烬密窟](https://prodthinkpm.github.io/OpenGame/samples/play/ember/index.html) | 穿过三层随机地宫，寻找钥匙并击退守卫 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/ember-1.0.0.zip) |
 | [方屿工坊](https://prodthinkpm.github.io/OpenGame/samples/play/isles/index.html) | 采集方块连通两岸，或自由建造并在本机保存 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/isles-1.0.0.zip) |
 | [熔流防线](https://prodthinkpm.github.io/OpenGame/samples/play/forge/index.html) | 连接矿脉、升级炮塔，保卫熔炉六波 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/forge-1.0.0.zip) |
 | [潮汐城邦](https://prodthinkpm.github.io/OpenGame/samples/play/tides/index.html) | 经营领地并抢先建造大灯塔 | [ZIP](https://github.com/prodthinkpm/OpenGame/releases/download/v0.2.0/tides-1.0.0.zip) |
 
-以上均为 OpenGame Studio 原创小游戏。后四款可从对应题材的「开源精选」详情页进入，和各开源项目的下载、版本及存档相互独立。
+[《月轨反应堆》](https://github.com/prodthinkpm/lunar-reactor) 由 prodthinkpm 制作，按 T 可试射最多 120 颗弹珠。其他九款由 OpenGame Studio 提供。后四款可从对应题材的「开源精选」详情页进入，和各开源项目的下载、版本及存档相互独立。
 
 ## 第一次试玩
 
@@ -60,7 +61,7 @@ npm start
 | `npm run dev` | 生成目录和试玩包，启动仅本机可访问的网页开发服务 |
 | `npm run check` | 单元与集成测试、目录生成、类型检查、构建静态站到 `dist` |
 | `npm run web` | 构建后用 Chrome 检查桌面和移动布局 |
-| `npm run smoke` | 构建后用独立临时资料打开 Electron，安装并操作 5 款试玩，检查 9 个即玩入口 |
+| `npm run smoke` | 构建后用独立临时资料打开 Electron，安装并操作 5 款试玩，检查全部即玩入口 |
 | `npm run live` | 从 GitHub 拉取 Luanti 两个已知的 macOS ARM64 版本，校验、安装、回滚并清理，不启动第三方程序 |
 | `LIVE=1 npm run smoke` | macOS ARM64 上额外通过界面执行 Luanti 导入、暂停、续传、更新、回滚和卸载 |
 | `npm run package -- --mac --arm64` | 生成本机 Apple Silicon ZIP、DMG 和应用 |
@@ -79,7 +80,7 @@ npm start
 - [封面生成提示词和文件对应关系](docs/art.md)
 - [创作者 GitHub Actions 草稿发布示例](docs/publish-example.yml)
 
-随项目提供的游戏分成两组。OpenGame Studio 提供九款原创离线小游戏，其中五款支持客户端安装及版本管理。首批四个开源项目来自 [Luanti](https://github.com/luanti-org/luanti/releases)、[Dungeon Crawl Stone Soup](https://github.com/crawl/crawl/releases)、[Mindustry](https://github.com/Anuken/Mindustry/releases) 和 [Unciv](https://github.com/yairm210/Unciv/releases)。以公开发布记录收录，不代表项目方入驻或为本平台背书。仓库没有重新分发这些第三方游戏的程序或音乐。所有卡片封面为概念配图。
+随项目提供的游戏分成两组。内置十款离线小游戏，其中六款支持客户端安装及版本管理。首批四个开源项目来自 [Luanti](https://github.com/luanti-org/luanti/releases)、[Dungeon Crawl Stone Soup](https://github.com/crawl/crawl/releases)、[Mindustry](https://github.com/Anuken/Mindustry/releases) 和 [Unciv](https://github.com/yairm210/Unciv/releases)。以公开发布记录收录，不代表项目方入驻或为本平台背书。仓库没有重新分发这些第三方游戏的程序或音乐。《月轨反应堆》封面为实机截图，其他卡片封面为概念配图。
 
 ## 边界
 

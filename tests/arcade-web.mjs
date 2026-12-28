@@ -6,14 +6,36 @@ import { extractZip } from '../desktop/transfer.mjs'
 import assert from 'node:assert/strict'
 import { arcade } from '../shared/arcade.mjs'
 
+async function checkLunarReactor(p) {
+  await p.click('#pause')
+  const lang = () => p.locator('html').getAttribute('lang')
+  const before = await lang()
+  assert.ok(['zh-CN', 'en'].includes(before))
+  const toggle = p.locator('[data-act="language"]')
+  await toggle.click()
+  assert.equal(await lang(), before === 'en' ? 'zh-CN' : 'en')
+  await toggle.click()
+  assert.equal(await lang(), before)
+  await p.click('[data-act="leave"]')
+}
+
 export async function checkArcade(p, base, dir) {
   await p.setViewportSize({ width: 1280, height: 720 })
   await p.goto(base + '#/arcade')
   await p.locator('.arcade').waitFor()
   await p.screenshot({ path: dir + '/arcade.png', fullPage: true })
-  assert.equal(await p.locator('.arcade article').count(), 9)
+  assert.equal(await p.locator('.arcade article').count(), arcade.length)
   for (const entry of arcade) {
     await p.getByLabel('试玩' + entry.title).click()
+    if (entry.id === 'lunar-reactor') {
+      await checkLunarReactor(p)
+      await p.locator('.arcade').waitFor()
+      await p.goto(base + '#/game/studio-lunar-reactor')
+      await p.getByRole('button', { name: '直接试玩', exact: true }).click()
+      await p.waitForSelector('#pause')
+      await p.goto(base + '#/arcade')
+      continue
+    }
     await p.getByText('开始游戏', { exact: true }).waitFor()
     assert.equal(await p.title(), entry.title)
     if (entry.id === 'wind') await p.screenshot({ path: dir + '/start.png' })
@@ -49,10 +71,15 @@ export async function checkArcade(p, base, dir) {
     await download.saveAs(zip)
     await extractZip(zip, tmp, AbortSignal.timeout(15000))
     await p.goto(pathToFileURL(join(tmp, 'index.html')).href)
-    assert.equal(await p.locator('section a').count(), 9)
+    assert.equal(await p.locator('section a').count(), arcade.length)
     await p.screenshot({ path: dir + '/collection.png', fullPage: true })
     for (const { title, id } of arcade) {
       await p.locator('section a').filter({ hasText: title }).click()
+      if (id === 'lunar-reactor') {
+        await checkLunarReactor(p)
+        await p.locator('section a').first().waitFor()
+        continue
+      }
       await p.getByText('开始游戏', { exact: true }).waitFor()
       if (id === 'isles') {
         await p.setViewportSize({ width: 390, height: 844 })
@@ -75,6 +102,6 @@ export async function checkArcade(p, base, dir) {
   } finally {
     await rm(tmp, { recursive: true, force: true })
   }
-  console.log('OK extracted offline collection, nine file launches and rotated canvas input')
-  console.log('OK nine playable games: gallery, details, start, pause, resume, restart, back')
+  console.log('OK extracted offline collection, file launches and rotated canvas input')
+  console.log('OK', arcade.length, 'playable games: gallery, details, controls and navigation')
 }

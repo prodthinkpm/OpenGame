@@ -1,0 +1,35 @@
+[
+  {
+    "title": "月轨反应堆",
+    "subtitle": "LUNAR REACTOR",
+    "summary": "从一颗弹珠到四管齐射，带着 120 颗球闯过五个星区。支持简体中文和英文。Launch up to 120 pinballs across five cosmic tables.",
+    "description": "下拉或按住空格蓄力，在青色区间松手完成完美齐射，享受 3 秒双倍碰撞收益。用左右翻板救球，上键助推，F 开启爆发。\n\n5 级后每根管道独立逐颗发射，最多四管同时出球。12 级解锁黄金、闪电、分裂、连击、爆发和黑洞流派。积累 120 颗常驻球后即可进化，开启熔炉、引力井、量子门与黑洞奇点。\n\n按 T 或点「机关 → 免费试射」选择球桌、流派和球数，试射不会改变工厂存档。暂停菜单可切换简体中文和英文。\n\nLunar Reactor is a single-player pinball game you can play offline. Pull down or hold Space, then release in the cyan zone to double your earnings for three seconds. Use ← and → for the flippers, ↑ to boost and F for Super Burst. Press T to try any table without changing your save. Switch between English and Simplified Chinese in the pause menu.",
+    "tags": [
+      "弹珠",
+      "街机",
+      "物理",
+      "放置",
+      "单人",
+      "中英双语"
+    ],
+    "ai": "使用 AI 辅助编写游戏代码、翻译英文和制作弹珠台、星空及零件美术。封面取自游戏实机画面。游戏在本地运行，无需在线模型。",
+    "changes": "新增英文界面、教程和游戏提示。首次启动跟随浏览器语言，可在暂停菜单切换，原有进度保留。English is now available. Your language choice is saved with your progress.",
+    "id": "lunar-reactor",
+    "version": "1.2.0",
+    "tag": "v1.2.0",
+    "date": "2026-12-28",
+    "art": "lunar-reactor",
+    "author": "prodthinkpm",
+    "repo": "",
+    "assets": [
+      {
+        "name": "lunar-reactor-1.2.0.zip",
+        "platform": "any",
+        "arch": "any",
+        "entry": "index.html",
+        "size": 5437285,
+        "sha256": "f75b4c2df7e495b1bd4cf54f781fbcbae8c2aa07d1992e20ff1333e0361c3f3b"
+      }
+    ]
+  }
+]

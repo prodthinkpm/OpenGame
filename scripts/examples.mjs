@@ -1,12 +1,16 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync } from 'node:fs'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import yazl from 'yazl'
 import { z } from 'zod'
 import { assetSchema, gameSchema, slug } from '../shared/protocol.mjs'
 import { digest } from '../desktop/library.mjs'
+import { extractZip } from '../desktop/transfer.mjs'
 
 import { arcade } from '../shared/arcade.mjs'
 
-// Optional local previews use the offline Studio entry, never a community executable.
+// Bundled games and optional local previews use the offline Studio entry.
 const localStudio = z.strictObject({
   ...gameSchema.shape,
   subtitle: z.string().max(80).optional(),
@@ -21,6 +25,42 @@ const localStudio = z.strictObject({
     }),
   ]),
 })
+
+// Keep the author's ZIP intact for installs. Build instant play and the offline
+// collection from the same verified files, including the original game UI.
+async function includeLunarReactor(entry, bundle, options) {
+  const { color, ...metadata } = entry
+  const game = localStudio.parse(metadata)
+  const [asset] = game.assets
+  const file = 'examples/lunar-reactor/' + asset.name
+  const bytes = readFileSync(file)
+  if (
+    game.id !== 'lunar-reactor' ||
+    asset.name !== game.id + '-' + game.version + '.zip' ||
+    bytes.length !== asset.size ||
+    digest(bytes) !== asset.sha256
+  )
+    throw Error('月轨反应堆的版本、大小或摘要不符')
+
+  const temp = await mkdtemp(join(tmpdir(), 'opengame-lunar-'))
+  try {
+    await extractZip(file, temp, AbortSignal.timeout(30000), 32 * 1024 ** 2)
+    const files = readdirSync(temp)
+    if (!files.includes(asset.entry)) throw Error('月轨反应堆缺少入口')
+    const dir = 'public/samples/play/' + game.id
+    mkdirSync(dir, { recursive: true })
+    for (const name of [...files, 'cover.webp']) {
+      const source = name === 'cover.webp' ? 'public/art/' + game.art + '.webp' : join(temp, name)
+      const data = readFileSync(source)
+      writeFileSync(dir + '/' + name, data)
+      bundle.addBuffer(data, game.id + '/' + name, options)
+    }
+    writeFileSync('public/samples/' + asset.name, bytes)
+    return game
+  } finally {
+    await rm(temp, { recursive: true, force: true })
+  }
+}
 
 function includeLocalPreviews(games) {
   const dir = 'examples/local'
@@ -57,7 +97,12 @@ export async function buildExamples() {
   const options = { mtime: new Date(2025, 0, 1), forceDosTimestamp: true, compress: false }
   const games = []
   mkdirSync('public/samples', { recursive: true })
-  for (const { id, title, subtitle, tags, summary, description, art, color, version, related } of arcade) {
+  for (const entry of arcade) {
+    if (entry.id === 'lunar-reactor') {
+      games.push(await includeLunarReactor(entry, bundle, options))
+      continue
+    }
+    const { id, title, subtitle, tags, summary, description, art, color, version, related } = entry
     const dir = 'public/samples/play/' + id
     mkdirSync(dir, { recursive: true })
     const zip = new yazl.ZipFile()
